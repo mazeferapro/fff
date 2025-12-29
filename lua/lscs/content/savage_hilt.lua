@@ -1,0 +1,37 @@
+
+--[[
+	v v v Hilt v v v
+]]
+local hilt = {}
+hilt.PrintName = "Savage Hilt"
+hilt.Author = "Ink"
+hilt.id = "savage"
+hilt.mdl = "models/plo/cwa/sabers/savage_hilt.mdl"
+hilt.info = {
+	ParentData = {
+		["RH"] = {
+			bone = "ValveBiped.Bip01_R_Hand",
+			pos = Vector(3, -1.3, -6),
+			ang = Angle(-90, 7, 10),
+		},
+		["LH"] = {
+			bone = "ValveBiped.Bip01_L_Hand",
+			pos = Vector(3, -0.5, 6),
+			ang = Angle(90, 0, -10),
+		},
+	},
+	GetBladePos = function( ent )
+			local blades = {
+			[1] = {
+                pos = ent:LocalToWorld( Vector(-5, -0.4, -0.2) ),
+                dir = ent:LocalToWorldAngles( Angle(-90, -7, 10) ):Up(),
+            },
+            [2] = {
+                pos = ent:LocalToWorld( Vector(17, -0.4, 0) ),
+                dir = ent:LocalToWorldAngles( Angle(-90,-180,0) ):Up(),
+            },	
+		}
+			return blades
+	end,
+}
+LSCS:RegisterHilt( hilt )
